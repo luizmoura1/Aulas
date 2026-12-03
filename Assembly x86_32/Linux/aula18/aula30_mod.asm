@@ -1,18 +1,18 @@
 ; início do módulo
-        section .data
-title:  db  10, 10, 'ATRIBUIÇÃO EM TEMPO DE INVOCAÇÃO', 10
-title_LEN   equ $ - title
+		section .data
+invo:	db	10, 10, 'ATRIBUIÇÃO EM TEMPO DE INVOCAÇÃO', 10
+nvc_len	equ	$ - invo
 
-msg:    db  'Entrada por linha de comando:', 10
-msg_LEN equ $ - msg
+msg:	db  'Entrada por linha de comando:', 10
+msg_len	equ $ - msg
 
         section .text
-        mov ecx, title
-        mov edx, title_LEN
+        mov ecx, invo
+        mov edx, nvc_len
         call escrita
 
         mov ecx, msg
-        mov edx, msg_LEN
+        mov edx, msg_len
         call escrita
 
         mov ecx, k
@@ -23,7 +23,7 @@ msg_LEN equ $ - msg
 .args:
         mov ecx, [esp + esi]          
         cmp ecx, 0
-        jz fim
+        jz .fim_args
 
         xor edx, edx    ; contar (número de) caracteres 
 .chars:                 ; alternativas: push/pop ecx e mov esi-><-ecx 
@@ -43,5 +43,5 @@ msg_LEN equ $ - msg
         add esi, 4
         jmp .args
 
-;.fim_args:
+.fim_args:
 ; final do módulo

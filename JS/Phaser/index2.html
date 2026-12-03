@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phaser</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser-ce@v2.20.1/build/phaser.min.js"></script>
+</head>
+<body>
+    <!--https://developer.mozilla.org/pt-BR/docs/Web -->
+    <div id="game"></div>
+    <script>
+        new Phaser.Game(1360, 768, Phaser.AUTO, 'game', {preload: preload, create: create})
+        function preload(){
+            this.load.image('paisagem', 'assets/images/landscape.jpeg')        
+        }
+        function create(){
+            this.add.image(0,0,'paisagem')
+        }
+    </script>
+</body>
+</html>

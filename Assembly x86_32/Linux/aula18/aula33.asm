@@ -40,7 +40,7 @@ flushing:
     cmp     [overflow], 10             ; byte?
     jne     flushing                   ; jnz 
 
-    mov     [var + 16 -1], 10          ; byte
+    mov     [var + 16 -1], 10          ; byte?
 
 greeting:
     mov     ecx, k
