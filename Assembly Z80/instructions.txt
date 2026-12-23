@@ -1,11 +1,11 @@
 TABLE   0       1       2       3       4       5       6       7       8       9       A       B       C       D       E       F
 0               LD BC                                   LD B                                                            LD C
-1                                                       LD D                    ADD HL,DE                               LD E
-2                                                       LD H                                                            LD L
-3
+1               LD DE                                   LD D                    ADD HL,DE                               LD E
+2               LD HL                                   LD H                                                            LD L
+3                                                                                                                       LD A
 4                                       LD B,H                                                                  LD C,L
-5
-6
+5                                                               LD D,A                                                          LD E,A
+6                                                               LD H,A                                                          LD L,A
 7
 8
 9
