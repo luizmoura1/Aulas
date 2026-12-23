@@ -2,4 +2,11 @@ include <stdlib.h>
 
 system("type escapes.txt");     //Windows - para janela: start
 system("cat escapes.txt");      //Linux - para janela: notepad.exe  mas, se estiver completamente no Linux, xdg-open
+
+
+
+// (void)(expr): avalia expr normalmente e descarta seu valor de forma explícita.
+// Não muda a execução; só documenta a intenção e evita avisos de "valor não usado".
+// Ex.: (void)printf(...);   (void)parametro_nao_usado;
+
  

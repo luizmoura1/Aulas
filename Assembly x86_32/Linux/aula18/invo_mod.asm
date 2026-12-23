@@ -21,13 +21,13 @@ msg_len	equ	$ - msg
 
         mov 	esi, 8   
 .args:
-        mov 	ecx, [esp + esi]          
+        mov 	ecx, [esp + esi]
         cmp 	ecx, 0
         jz 	.fim_args
 
         xor 	edx, edx
 .chars:
-        cmp 	byte [ecx + edx], 0   
+        cmp 	byte [ecx + edx], 0
         jz 	.fim_chars
 
         inc 	edx

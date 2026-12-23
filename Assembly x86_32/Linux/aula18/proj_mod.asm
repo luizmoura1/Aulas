@@ -1,13 +1,13 @@
 ; início do módulo
     	section .data
 proj:	db	10, 10, 'ATRIBUIÇÃO EM TEMPO DE PROJETO', 10
-prj_len	equ	$ - proj      
+prj_len	equ	$ - proj
 
 init:	db	'Inicialização: ', 10
-int_len	equ	$ - init      
+int_len	equ	$ - init
 
 new:	db	10, 10, 'Nova atribuição: ', 10
-new_len	equ	$ - new      
+new_len	equ	$ - new
 
         section .text
         mov     ecx, proj

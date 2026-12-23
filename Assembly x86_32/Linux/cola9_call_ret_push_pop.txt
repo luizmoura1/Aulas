@@ -1,0 +1,18 @@
+; === call / ret: o que fazem ===
+call destino   ≈   push <endereço de volta>
+                   jmp  destino
+ret            ≈   pop  <endereço de volta>
+                   jmp  <endereço de volta>
+
+; === por que esi = 12 com call (e 8 sem) ===
+; sem call: [esp]=argc  [esp+4]=argv[0]  [esp+8]=argv[1]
+; com call: [esp]=retorno [esp+4]=argc [esp+8]=argv[0] [esp+12]=argv[1]
+
+
+; === push / pop: operandos aceitos ===
+push register
+push immediate      ; 10, 'a' (até 4 chars) ou label (= endereço)
+push dword [memória]
+
+pop  register
+pop  dword [memória]  ; pop não aceita immediate: valor não é contêiner

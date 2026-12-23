@@ -18,9 +18,13 @@ ppt_len	equ	$ - prompt
     	mov     ecx, var
     	mov     edx, 16
     	call    leitura
-    	push    eax 
+    	push    eax
 
-    	cmp     [var + eax - 1], 10     ; byte?
+        ;As próximas 2 instruções foram adicionadas para evitar ler [var - 1]
+        cmp     eax, 0
+        jle     greeting                ; C: n > 0 && ... (n = eax); se n <= 0, pula o bloco
+
+    	cmp     byte [var + eax - 1], 10
     	je      greeting                ; jz
 
 flushing:
@@ -28,10 +32,14 @@ flushing:
     	mov     edx, 1
     	call    leitura
 
-    	cmp     [ovrflw], 10			; byte?
-    	jne     flushing                ; jnz 
+        ; As próximas 3 linhas comentadas seriam adicionadas para evitar travamento se EOF sem '\n' (ex.: pipe)
+        ;cmp     eax, 0                  ; eax = retorno de leitura
+        ;jle     fim_flushing            ; EOF ou erro: desiste de descartar
 
-    	mov     [var + 16 -1], 10       ; byte?
+    	cmp     byte [ovrflw], 10
+    	jne     flushing                ; jnz 
+;fim_flushing:
+    	mov     byte [var + 16 - 1], 10
 
 greeting:
     	mov     ecx, k
