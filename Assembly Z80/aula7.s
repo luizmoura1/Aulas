@@ -1,7 +1,7 @@
 ; Assembly Z80 - Somando termos em DE e HL para mostrar o resultado em BC
 org 30000               ; 7530
 ; ETAPA 1: Carga dos dados em DE e HL
-; forma 3 - 8 bits via A como acumulador; immediate addressing
+; forma 3 - 8 bits via A como acumulador; immediate & register addressing
     ld  a, 64   ; n1
     ld  d, a
     
